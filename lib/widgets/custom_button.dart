@@ -1,4 +1,4 @@
-import 'package:conde_mobprog/constant.dart';
+import 'package:conde_mobprog/constants.dart';
 import 'package:conde_mobprog/widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

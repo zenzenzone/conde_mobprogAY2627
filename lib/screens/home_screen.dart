@@ -18,7 +18,11 @@ class _HomeScreenState extends State<HomeScreen> {
   final PageController _pageController = PageController();
 
   // Enhancement 2: one title per page, picked by the selected tab
-  final List<String> _titles = [appName, 'Notifications', 'Profile'];
+  final List<String> _titles = [
+    appName,
+    'Notifications',
+    'Pierre Sanjur Conde',
+  ];
 
   @override
   void dispose() {
@@ -51,7 +55,7 @@ class _HomeScreenState extends State<HomeScreen> {
         onPageChanged: (page) => setState(() => _selectedIndex = page),
         children: [
           const NewsfeedScreen(),
-          const NotificationScreen(),
+          NotificationScreen(),
           const ProfileScreen(),
         ],
       ),
