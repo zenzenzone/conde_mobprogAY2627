@@ -1,3 +1,4 @@
+import 'package:conde_mobprog/screens/profile_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:conde_mobprog/constants.dart';
@@ -51,13 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           const NewsfeedScreen(),
           const NotificationScreen(),
-          Center(
-            child: CustomText(
-              text: 'Profile',
-              fontSize: 20.sp,
-              color: fbDarkPrimary,
-            ),
-          ),
+          const ProfileScreen(),
         ],
       ),
       // Enhancement 3: a third BottomNavigationBarItem
