@@ -38,3 +38,15 @@ Instead of writing one card or one tile per item, I turned each post and each no
 - **Imports and file names did not match.** The required structure uses `constants.dart` and `notification_screen.dart`, so I renamed the files and updated every import. A typo in one file name caused import errors until I fixed it.
 - **Bottom navigation and pages falling out of sync.** Tapping a tab calls `jumpToPage`, and swiping calls `onPageChanged`, and both update `_selectedIndex` so the highlighted icon and the AppBar title always match.
 - **Posts with and without images.** Not every post has a real image file, so `hasImage` decides whether the image area exists, and a placeholder fills in when there is no path. This keeps the layout consistent without needing 10 image files.
+
+## Lab Activity 3: discussion
+
+### Enhancements and state management
+
+- **Asset, network, and fallback images:** Added a shared `resolveImageProvider` helper in `lib/utils/image_helper.dart` so `NewsfeedCard` and `NotificationWidget` support local asset paths, `http`/`https` network URLs, and empty or null values using a fallback asset. `NotificationScreen` was also updated to pass avatar paths across a mixed list of asset images, network URLs, and empty/null entries.
+- **Profile screen and state:** Built out `ProfileScreen` with a cover photo, profile avatar, `Posts`, `About`, and `Photos` tabs, a `GridView` for photos, and `NewsfeedCard` instances for profile posts. Connected the follow button and follower count (`3K` formatted display) to `ProfileProvider` so toggling follow updates state cleanly across the UI.
+
+### Challenges and how I addressed them
+
+- **Stale asset reference on a different machine:** Running `flutter run -d chrome` failed with a missing `assets/icons/` directory error in `pubspec.yaml` because that folder was not present in this workspace. Running `flutter clean` followed by `flutter pub get` cleared the stale build cache so the app compiled cleanly.
+- **Widget and screen constructor mismatches:** Updating `NotificationWidget` to accept `avatarPath` and adjusting `PageView` children in `home_screen.dart` caused analyzer errors until `NotificationScreen` and `NotificationWidget` were properly separated and `PageView` children were updated to match.
